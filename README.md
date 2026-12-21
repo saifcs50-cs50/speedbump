@@ -72,7 +72,7 @@ what you type. It doesn't ask for more either: `canRetrieveWindowContent` is `fa
 so Android won't hand it the contents of a screen.
 
 Settings the app can't change itself (accessibility, overlay, usage access) each hand you off to the matching
-Android Settings screen. Phone, messaging, maps, camera and system settings are on a built-in safety list, resolved
+Android Settings screen. Phone, messaging, maps, camera, system settings and the home screen are on a built-in safety list, resolved
 from the device's current defaults. They can never be armed, so the app can't get in the way of an emergency call.
 
 ## Build

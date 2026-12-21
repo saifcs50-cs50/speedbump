@@ -229,7 +229,7 @@ private fun AccessibilityStep(permissions: PermissionSnapshot) {
                 "moment a blocked app comes to the front. That is the whole " +
                 "blocking mechanism — without it the app cannot work.",
         )
-        DisclosureBullet("It is told to watch only the apps you choose to block. Every other app on your phone is invisible to it.")
+        DisclosureBullet("It is told to watch only the apps you choose to block. While a delay screen is up, it listens to all apps for a few seconds to see if you left.")
         DisclosureBullet("It reads which app just opened. It does not read the contents of your screen, your messages, or anything you type.")
         DisclosureBullet("Nothing is collected, stored off your device, or shared. Speedbump has no internet permission, so it could not send it even if it tried.")
         GrantedNote(permissions.accessibilityEnabled)

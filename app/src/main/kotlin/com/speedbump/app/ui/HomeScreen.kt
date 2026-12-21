@@ -51,7 +51,7 @@ fun HomeScreen(
                     title = "Accessibility service",
                     granted = false,
                     rationale = "How Speedbump knows a blocked app just opened. " +
-                        "It is told to ignore every other app on your phone.",
+                        "It looks at other apps only while a delay screen is up.",
                     onFix = onOpenAccessibilitySettings,
                 )
             }
@@ -131,7 +131,7 @@ private fun ReadyCard(armedCount: Int, modifier: Modifier = Modifier) {
                     "Pick an app below and Speedbump will start standing in front of it."
                 } else {
                     "Watching $armedCount app${if (armedCount == 1) "" else "s"}. " +
-                        "Everything else on your phone is invisible to it."
+                        "It looks at other apps only while a delay screen is up."
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,

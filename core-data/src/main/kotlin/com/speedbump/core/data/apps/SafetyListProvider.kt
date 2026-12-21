@@ -47,6 +47,9 @@ class SafetyListProvider @Inject constructor(
         // Camera.
         resolveHandler(Intent(MediaStore.ACTION_IMAGE_CAPTURE))?.let(::add)
 
+        // Home screen. "Not now" sends the user there, so it can never be delayed itself.
+        resolveHandler(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME))?.let(::add)
+
         // System settings, so a user can always reach the off switch.
         add("com.android.settings")
         add("com.android.systemui")
