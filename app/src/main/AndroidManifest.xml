@@ -3,9 +3,9 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!--
-      Speedbump deliberately declares NO android.permission.INTERNET.
-      The app is physically incapable of making a network call.
-      This is a product claim - do not add it.
+      There is no android.permission.INTERNET here, so Android refuses any
+      network call the app tries to make. The README says so, and the build
+      fails if the permission appears in the merged manifest.
     -->
 
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
@@ -13,8 +13,6 @@
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.VIBRATE" />
 
     <!--
       WorkManager merges ACCESS_NETWORK_STATE in for its NetworkType

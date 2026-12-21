@@ -102,12 +102,5 @@ class RulesViewModel @Inject constructor(
         }
     }
 
-    private fun summarise(rule: AppRule): String = buildList {
-        add("${rule.baseDelaySeconds}s delay")
-        rule.dailyBudgetMinutes?.let { add("$it min/day") }
-        rule.dailyLaunchQuota?.let { add("$it opens/day") }
-        if (rule.challenge != com.speedbump.core.data.model.ChallengeType.NONE) {
-            add(rule.challenge.name.lowercase().replace('_', ' '))
-        }
-    }.joinToString("  ·  ")
+    private fun summarise(rule: AppRule): String = "${rule.baseDelaySeconds}s delay"
 }

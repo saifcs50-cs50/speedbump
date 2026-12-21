@@ -115,10 +115,6 @@ fun SpeedbumpNavHost(
                 state = state,
                 onBack = { navController.popBackStack() },
                 onBaseDelayChange = viewModel::onBaseDelayChange,
-                onChallengeChange = viewModel::onChallengeChange,
-                onAskIntentionChange = viewModel::onAskIntentionChange,
-                onBudgetChange = viewModel::onBudgetChange,
-                onQuotaChange = viewModel::onQuotaChange,
             )
         }
 

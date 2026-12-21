@@ -5,7 +5,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.speedbump.core.data.apps.InstalledAppsProvider
 import com.speedbump.core.data.model.AppRule
-import com.speedbump.core.data.model.ChallengeType
 import com.speedbump.core.data.repository.RulesRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -60,14 +59,6 @@ class RuleEditorViewModel @Inject constructor(
     }
 
     fun onBaseDelayChange(seconds: Int) = edit { it.copy(baseDelaySeconds = seconds) }
-
-    fun onChallengeChange(challenge: ChallengeType) = edit { it.copy(challenge = challenge) }
-
-    fun onAskIntentionChange(enabled: Boolean) = edit { it.copy(askIntention = enabled) }
-
-    fun onBudgetChange(minutes: Int?) = edit { it.copy(dailyBudgetMinutes = minutes) }
-
-    fun onQuotaChange(opens: Int?) = edit { it.copy(dailyLaunchQuota = opens) }
 
     fun onSessionGrantChange(minutes: Int) = edit { it.copy(sessionGrantMinutes = minutes) }
 

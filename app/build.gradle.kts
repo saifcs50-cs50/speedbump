@@ -51,8 +51,6 @@ dependencies {
     implementation(projects.featureOnboarding)
     implementation(projects.featureRules)
     implementation(projects.featureStats)
-    implementation(projects.featureFocus)
-    implementation(projects.integrationShizuku)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)

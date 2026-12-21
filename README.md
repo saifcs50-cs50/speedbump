@@ -17,12 +17,8 @@ It is an early-stage personal project and isn't on any app store.
 | Per-app rules (delay length, which apps are watched), Room database with migrations | Built; the migration was run on a device, the rules screens have had little device testing |
 | Stats screen (screen time, pickups, hourly chart, per-app trend) from Android's usage data | Built, aggregation unit-tested; little device testing |
 | Onboarding that explains each permission and suggests apps from your own usage | Built; little device testing |
-| Unlock challenges (retype a sentence, arithmetic, hold a button, NFC tag, QR code) | Generation and checking logic is written and unit-tested; **not wired into the overlay yet** |
-| Daily time budgets, daily open limits, "what are you here for?" prompt | Stored in the rule, **not enforced yet** |
-| `:feature-focus` and `:integration-shizuku` modules | Empty placeholders |
-
-The Rule editor already lets you pick a challenge, a budget and an open limit, but the overlay ignores all three
-for now.
+| Unlock challenges (retype a sentence, arithmetic, hold a button, NFC tag, QR code) | Generation and checking logic is written and unit-tested; **no screen uses it yet** |
+| Daily time budgets, daily open limits, "what are you here for?" prompt | **Not built.** Only database fields exist |
 
 ## How interception works
 
@@ -60,7 +56,7 @@ uploads the on-device database.
 | Display over other apps (`SYSTEM_ALERT_WINDOW`) | The delay screen is an overlay window rather than an Activity. Since Android 10 a background app cannot reliably start an Activity, and an overlay leaves the app underneath exactly where it was when you choose to continue. |
 | Usage access (`PACKAGE_USAGE_STATS`) | Optional. Feeds the stats screen and the "which apps are worth watching" suggestions. Blocking works without it. |
 | `RECEIVE_BOOT_COMPLETED` | Lets WorkManager reschedule the periodic usage roll-up after a reboot. |
-| `POST_NOTIFICATIONS`, `VIBRATE` | Declared for planned features. The current code does not use either. |
+| `WAKE_LOCK`, `FOREGROUND_SERVICE` | Merged in by the WorkManager library, which runs the usage roll-up. Speedbump's own code uses neither. |
 | `<queries>` for launcher apps | Lists the apps you can pick from without the restricted `QUERY_ALL_PACKAGES` permission. |
 
 ## What the accessibility service can see
@@ -71,9 +67,9 @@ some device makers treat an empty list as "all packages". While the overlay is u
 seconds so Speedbump can see you leave (an abandoned launch), then narrows again.
 
 The code only reads the package name and class name of window-change events, never screen contents, messages or
-what you type. The service's configuration still declares `canRetrieveWindowContent` and `flagReportViewIds` (see
-[`speedbump_accessibility_service.xml`](service-accessibility/src/main/res/xml/speedbump_accessibility_service.xml)),
-so it requests that capability even though nothing uses it. I still need to tighten that.
+what you type. It doesn't ask for more either: `canRetrieveWindowContent` is `false` in
+[`speedbump_accessibility_service.xml`](service-accessibility/src/main/res/xml/speedbump_accessibility_service.xml),
+so Android won't hand it the contents of a screen.
 
 Settings the app can't change itself (accessibility, overlay, usage access) each hand you off to the matching
 Android Settings screen. Phone, messaging, maps, camera and system settings are on a built-in safety list, resolved
@@ -133,8 +129,6 @@ These depend on each other, so change them together.
 :feature-onboarding      First-run flow and baseline suggestions
 :feature-rules           App picker and per-app rule editor
 :feature-stats           Stats dashboard
-:feature-focus           Placeholder (empty)
-:integration-shizuku     Placeholder (empty)
 build-logic              Gradle convention plugins and the permission audit task
 ```
 
