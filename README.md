@@ -1,5 +1,7 @@
 # Speedbump
 
+[![test](https://github.com/saifcs50-cs50/speedbump/actions/workflows/test.yml/badge.svg)](https://github.com/saifcs50-cs50/speedbump/actions/workflows/test.yml)
+
 Speedbump is an Android app that puts friction, a short delay, in front of distracting apps without blocking them.
 
 When you open an app you chose to watch, a calm full-screen countdown covers it. "Not now" is the big button and is
