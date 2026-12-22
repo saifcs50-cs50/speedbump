@@ -25,6 +25,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.speedbump.core.ui.component.AppIcon
 
@@ -42,7 +43,7 @@ fun RulesScreen(
         modifier = modifier.fillMaxSize(),
         topBar = {
             TopAppBar(
-                title = { Text("Blocked apps  ·  ${state.armedCount}") },
+                title = { Text("Watched apps  ·  ${state.armedCount}") },
                 actions = {
                     TextButton(onClick = onToggleSystemApps) {
                         Text(if (state.showSystemApps) "Hide system" else "Show system")
@@ -86,7 +87,10 @@ private fun AppRuleRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clickable(enabled = row.armed && !row.isProtected, onClick = onOpen)
+            // A watched row opens its delay settings; an unwatched one starts watching.
+            .clickable(enabled = !row.isProtected) {
+                if (row.armed) onOpen() else onToggle(true)
+            }
             .padding(horizontal = 20.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -94,14 +98,21 @@ private fun AppRuleRow(
         AppIcon(packageName = row.packageName)
 
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = row.label, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = row.label,
+                style = MaterialTheme.typography.bodyLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
             val subtitle = when {
-                row.isProtected -> "Always allowed — Speedbump will never block this"
+                row.isProtected -> "Always allowed. Speedbump never delays this one"
                 row.armed && row.summary.isNotEmpty() -> row.summary
                 else -> row.packageName
             }
             Text(
                 text = subtitle,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -110,7 +121,7 @@ private fun AppRuleRow(
         if (row.isProtected) {
             Icon(
                 imageVector = Icons.Default.Lock,
-                contentDescription = "Protected app",
+                contentDescription = "Always allowed",
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(20.dp),
             )

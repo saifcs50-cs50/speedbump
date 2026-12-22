@@ -56,7 +56,7 @@ uploads the on-device database.
 |---|---|
 | Accessibility service (`BIND_ACCESSIBILITY_SERVICE`) | The only way to learn that another app just came to the foreground. The service listens for window-change events. |
 | Display over other apps (`SYSTEM_ALERT_WINDOW`) | The delay screen is an overlay window rather than an Activity. Since Android 10 a background app cannot reliably start an Activity, and an overlay leaves the app underneath exactly where it was when you choose to continue. |
-| Usage access (`PACKAGE_USAGE_STATS`) | Optional. Feeds the stats screen and the "which apps are worth watching" suggestions. Blocking works without it. |
+| Usage access (`PACKAGE_USAGE_STATS`) | Optional. Feeds the stats screen and the "which apps are worth watching" suggestions. Speedbump works without it. |
 | `RECEIVE_BOOT_COMPLETED` | Lets WorkManager reschedule the periodic usage roll-up after a reboot. |
 | `WAKE_LOCK`, `FOREGROUND_SERVICE` | Merged in by the WorkManager library, which runs the usage roll-up. Speedbump's own code uses neither. |
 | `<queries>` for launcher apps | Lists the apps you can pick from without the restricted `QUERY_ALL_PACKAGES` permission. |

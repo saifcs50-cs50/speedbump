@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.speedbump.core.data.usage.DayStat
 import com.speedbump.core.ui.component.AppIcon
@@ -313,7 +314,12 @@ private fun AppUsageCard(app: AppUsageRow, modifier: Modifier = Modifier) {
             AppIcon(packageName = app.packageName)
 
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = app.label, style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    text = app.label,
+                    style = MaterialTheme.typography.bodyLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 Text(
                     text = "${formatDuration(app.foregroundMs)}  ·  " +
                         "${app.opens} ${plural(app.opens, "open")}",

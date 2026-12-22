@@ -1,6 +1,5 @@
 package com.speedbump.feature.onboarding
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,11 +9,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -27,7 +28,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.speedbump.core.data.baseline.ProposalReason
 import com.speedbump.core.data.model.PermissionSnapshot
@@ -133,7 +136,7 @@ private fun StepActions(
                     PrimaryAction("Open usage access", onOpenUsageSettings)
                     // Interception works without it, so this is genuinely
                     // optional and saying so is more honest than a dead end.
-                    SecondaryAction("Skip — I don't want stats", onAdvance)
+                    SecondaryAction("Skip, I don't want stats", onAdvance)
                 }
             }
 
@@ -143,9 +146,9 @@ private fun StepActions(
                 baseline.proposals.isNotEmpty() -> {
                     PrimaryAction(
                         text = if (baseline.selectedCount == 0) {
-                            "Continue without blocking anything"
+                            "Continue without watching anything"
                         } else {
-                            "Block ${baseline.selectedCount} " +
+                            "Watch ${baseline.selectedCount} " +
                                 if (baseline.selectedCount == 1) "app" else "apps"
                         },
                         onClick = onAcceptProposals,
@@ -177,7 +180,7 @@ private fun SecondaryAction(text: String, onClick: () -> Unit) {
 @Composable
 private fun StepBody(title: String, body: String, modifier: Modifier = Modifier) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(text = title, style = MaterialTheme.typography.headlineLarge)
+        Text(text = title, style = MaterialTheme.typography.headlineMedium)
         Text(
             text = body,
             style = MaterialTheme.typography.bodyLarge,
@@ -191,7 +194,7 @@ private fun WelcomeStep() {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
             text = "Speedbump",
-            style = MaterialTheme.typography.headlineLarge,
+            style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.primary,
         )
         Text(
@@ -201,16 +204,17 @@ private fun WelcomeStep() {
         )
         Text(
             text = "The number it keeps is how many times you opened something, " +
-                "hit the pause, and walked away. That is the whole product.",
+                "hit the pause, and walked away.",
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(8.dp))
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Text(
-            text = "Speedbump has no internet permission. It cannot send your data " +
+            text = "No internet permission. Speedbump cannot send your data " +
                 "anywhere, because it cannot reach the network at all.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.secondary,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }
@@ -226,10 +230,10 @@ private fun AccessibilityStep(permissions: PermissionSnapshot) {
         StepBody(
             title = "The accessibility service",
             body = "Speedbump uses Android's accessibility service to notice the " +
-                "moment a blocked app comes to the front. That is the whole " +
-                "blocking mechanism — without it the app cannot work.",
+                "moment a watched app comes to the front. Without it the app " +
+                "cannot work.",
         )
-        DisclosureBullet("It is told to watch only the apps you choose to block. While a delay screen is up, it listens to all apps for a few seconds to see if you left.")
+        DisclosureBullet("It is told to watch only the apps you choose. While a delay screen is up, it listens to all apps for a few seconds to see if you left.")
         DisclosureBullet("It reads which app just opened. It does not read the contents of your screen, your messages, or anything you type.")
         DisclosureBullet("Nothing is collected, stored off your device, or shared. Speedbump has no internet permission, so it could not send it even if it tried.")
         GrantedNote(permissions.accessibilityEnabled)
@@ -255,10 +259,10 @@ private fun UsageStep(permissions: PermissionSnapshot) {
         StepBody(
             title = "Usage access",
             body = "This is how Speedbump reads screen time, pickups and the hourly " +
-                "breakdown — and how it suggests which apps are worth blocking, " +
+                "breakdown, and how it suggests which apps are worth watching, " +
                 "from what you actually do rather than what you'd guess.",
         )
-        DisclosureBullet("Optional. Blocking works without it; you would just be picking apps by hand and losing the stats screen.")
+        DisclosureBullet("Optional. Speedbump works without it; you would just be picking apps by hand and losing the stats screen.")
         DisclosureBullet("Read on your phone, stored on your phone.")
         GrantedNote(permissions.usageStatsGranted)
     }
@@ -274,7 +278,7 @@ private fun BaselineStep(state: BaselineUiState, onToggleProposal: (String) -> U
 
         state.isReviewed -> StepBody(
             title = "You're set",
-            body = "Speedbump is watching. Open a blocked app and it will be there.",
+            body = "Speedbump is watching. Open a watched app and it will be there.",
         )
 
         state.needsUsageAccess -> StepBody(
@@ -324,26 +328,38 @@ private fun BaselineStep(state: BaselineUiState, onToggleProposal: (String) -> U
 @Composable
 private fun ProposalCard(proposal: ProposalRow, onToggle: () -> Unit) {
     Card(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onToggle),
+        modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainer,
         ),
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .toggleable(
+                    value = proposal.selected,
+                    role = Role.Checkbox,
+                    onValueChange = { onToggle() },
+                )
+                .padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             AppIcon(packageName = proposal.packageName)
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = proposal.label, style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    text = proposal.label,
+                    style = MaterialTheme.typography.bodyLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 Text(
                     text = proposal.evidence(),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Checkbox(checked = proposal.selected, onCheckedChange = { onToggle() })
+            Checkbox(checked = proposal.selected, onCheckedChange = null)
         }
     }
 }

@@ -1,5 +1,18 @@
 <resources>
     <string name="accessibility_service_label">Speedbump</string>
     <string name="accessibility_service_summary">Puts a speedbump in front of the apps you chose.</string>
-    <string name="accessibility_service_description">Speedbump watches for the moment one of the apps YOU selected comes to the foreground, so it can show your delay screen before you start scrolling.\n\nIt only reads which app and screen just opened, never what is on the screen. Android is told to send it events from your selected apps only. The exception: while a delay screen is up, it listens to all apps for a few seconds, so it can tell that you left. Nothing it sees is stored off your device — this app has no internet permission at all.\n\nYou can turn this off at any time and Speedbump stops immediately.</string>
+    <string name="accessibility_service_description">Speedbump watches for the moment one of the apps YOU selected comes to the foreground, so it can show your delay screen before you start scrolling.\n\nIt only reads which app and screen just opened, never what is on the screen. Android is told to send it events from your selected apps only. The exception: while a delay screen is up, it listens to all apps for a few seconds, so it can tell that you left. Nothing it sees is stored off your device. This app has no internet permission at all.\n\nYou can turn this off at any time and Speedbump stops immediately.</string>
+    <string name="overlay_not_now">Not now</string>
+    <string name="overlay_open_anyway">Open %1$s anyway</string>
+    <string name="overlay_first_time">Take a breath first.</string>
+    <string name="overlay_second_time">Second time in the last half hour.</string>
+    <string name="overlay_third_time">Third time in the last half hour.</string>
+    <plurals name="overlay_times">
+        <item quantity="one">%d time in the last half hour.</item>
+        <item quantity="other">%d times in the last half hour.</item>
+    </plurals>
+    <plurals name="overlay_seconds_left">
+        <item quantity="one">%d second left</item>
+        <item quantity="other">%d seconds left</item>
+    </plurals>
 </resources>

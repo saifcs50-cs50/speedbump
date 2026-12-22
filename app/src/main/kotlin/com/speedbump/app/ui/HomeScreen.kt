@@ -50,7 +50,7 @@ fun HomeScreen(
                 PermissionCard(
                     title = "Accessibility service",
                     granted = false,
-                    rationale = "How Speedbump knows a blocked app just opened. " +
+                    rationale = "How Speedbump knows a watched app just opened. " +
                         "It looks at other apps only while a delay screen is up.",
                     onFix = onOpenAccessibilitySettings,
                 )
@@ -77,7 +77,7 @@ fun HomeScreen(
             }
 
             NavRow(
-                title = "Blocked apps",
+                title = "Watched apps",
                 value = state.armedCount.toString(),
                 onClick = onOpenRules,
             )
@@ -122,7 +122,7 @@ private fun ReadyCard(armedCount: Int, modifier: Modifier = Modifier) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = if (armedCount == 0) "Nothing armed yet" else "Speedbump is on",
+                text = if (armedCount == 0) "Nothing watched yet" else "Speedbump is on",
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
             )
